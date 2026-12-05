@@ -32,20 +32,34 @@ def get_card_class(state: str = "normal") -> str:
 
 # --- 2. DATOS COMPLEMENTARIOS (Dataset y matriz de confusión) ---
 df_classes = pd.DataFrame({
-    "simbolo": ["Sol", "Do", "Puntillo", "Corchea", "Re", "Fa", "Mi", "Semicorchea", "Punto", "La", "Si"],
-    "cantidad": [160, 145, 120, 75, 130, 95, 110, 60, 85, 140, 105],
+    "simbolo": ["Sol", "Do", "Puntillo", "Corchea", "Re", "Fa", "Mi", "Semicorchea", "La", "Si"],
+    "cantidad": [160, 145, 120, 75, 130, 95, 110, 60, 85, 140],
 })
 
+CONF_X = ["Sol", "Do", "Re", "Semicorchea", "Puntillo", "Corchea", "Fa", "Mi", "La", "Si"]
+CONF_Y = CONF_X
+
+# Matriz 11x11: diagonal = aciertos, fuera de diagonal = confusiones
+CONF_MATRIX = [
+    # Sol   Do   Re  Semi  Corc   Fa   Mi Pnto   La   Si
+    [ 142,   3,   2,   2,   1,   4,   2,   0,   3,   2],  # Sol
+    [   2, 130,   6,   1,   0,   1,   2,   3,   0,   1],  # Do
+    [   1,   5, 115,   1,   0,   0,   2,   5,   0,   1],  # Re
+    [   0,   0,   0,  34,   2,  18,   0,   0,   4,   1],  # Semicorchea (alta confusión con Corchea)
+    [   0,   0,   0,   3,  98,   2,   0,   0,  16,   1],  # Puntillo (confusión con Punto)
+    [   1,   0,   0,  14,   2,  55,   0,   0,   2,   1],  # Corchea
+    [   4,   1,   2,   0,   0,   0,  82,   4,   0,   2],  # Fa
+    [   1,   2,   4,   0,   2,   0,   5,  96,   0,   1],  # Mi
+    [   3,   1,   1,   0,   3,   0,   2,   1,   0, 126],  # La
+    [   2,   1,   0,   0,   0,   0,   1,   1,   0,   7],  # Si
+]
+
+# Tabla de frecuencias calculada automáticamente desde la matriz (100% consistente)
 df_freq = pd.DataFrame({
-    "Símbolo": ["Sol", "Do", "Re"],
-    "Correcto": [30, 60, 59],
-    "Incorrecto": [70, 119, 20],
+    "Símbolo": CONF_Y,
+    "Correcto": [CONF_MATRIX[i][i] for i in range(len(CONF_Y))],
+    "Incorrecto": [sum(CONF_MATRIX[i]) - CONF_MATRIX[i][i] for i in range(len(CONF_Y))],
 })
-
-CONF_MATRIX = [[100, 200, 130], [200, 120, 175]]
-CONF_X = ["Sol", "Do", "Re"]
-CONF_Y = ["Sol", "Do", "Re"]
-
 # --- 3. LAYOUT PRINCIPAL ---
 app = Dash(__name__, external_stylesheets=[dbc.themes.BOOTSTRAP])
 server = app.server
