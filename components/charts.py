@@ -74,12 +74,13 @@ def make_confusion_matrix(
     matrix: list[list[int]],
     x_labels: list[str],
     y_labels: list[str],
-    height: int = 180,
+    height: int = 360,
 ) -> go.Figure:
     """Mapa de calor para la matriz de confusión (patrones de error)."""
     fig = go.Figure(go.Heatmap(
         z=matrix, x=x_labels, y=y_labels,
         text=matrix, texttemplate="%{text}",
+        textfont={"size": 10},
         colorscale=[[0, COLORS["bg_card"]], [1, COLORS["primary"]]],
         showscale=False,
     ))
@@ -89,11 +90,19 @@ def make_confusion_matrix(
         y_title="Valores reales",
         height=height,
     )
-    # Evita que los títulos se encimen con las etiquetas largas de los ejes
-    fig.update_xaxes(automargin=True)
-    fig.update_yaxes(automargin=True)
+    fig.update_xaxes(
+        automargin=True,
+        tickangle=-35,
+        dtick=1,
+        tickfont=dict(size=10),
+    )
+    fig.update_yaxes(
+        automargin=True,
+        dtick=1,
+        tickfont=dict(size=10),
+        autorange="reversed",  # Opcional: deja la diagonal de arriba-izquierda a abajo-derecha
+    )
     return fig
-
 def make_class_balance_chart(
     df_classes: pd.DataFrame,
     selected_symbols: list[str] | None,
