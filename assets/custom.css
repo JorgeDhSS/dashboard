@@ -1,0 +1,139 @@
+:root {
+    --bg-main: #FAFAFA;
+    --bg-card: #F0F4F8;
+    --text-main: #1E2226;
+    --primary: #00446B;
+    --accent: #8C2D04;
+    --grid: #E0E4E8;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+}
+
+/* --- Tarjetas --- */
+.omr-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--grid);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 16px;
+    transition: all 0.2s ease;
+}
+
+.omr-card--focus {
+    border: 2.5px solid var(--primary);
+    box-shadow: 0 4px 12px rgba(0, 68, 107, 0.15);
+}
+
+.omr-card--dim {
+    opacity: 0.42;
+}
+
+.omr-card--story {
+    border-left: 5px solid var(--primary);
+    margin-bottom: 18px;
+}
+
+/* --- Botones --- */
+.omr-btn {
+    background-color: var(--primary) !important;
+    color: var(--bg-main) !important;
+    border: none !important;
+    font-size: 0.85rem !important;
+    padding: 4px 10px !important;
+}
+
+.omr-btn--outline {
+    background-color: var(--bg-main) !important;
+    color: var(--primary) !important;
+    border: 1.5px solid var(--primary) !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    padding: 5px 12px !important;
+}
+
+/* --- Header --- */
+.omr-header {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin-bottom: 18px;
+}
+
+.omr-header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--text-main);
+}
+
+.omr-header-brand:hover {
+    color: var(--primary);
+}
+
+.omr-header-logo-img {
+    height: 38px;
+    border-radius: 6px;
+}
+
+.omr-header-logo-icon {
+    background-color: var(--primary);
+    color: var(--bg-main);
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.omr-header-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    line-height: 1.2;
+}
+
+.omr-header-subtitle {
+    font-size: 0.78rem;
+    opacity: 0.85;
+}
+
+.omr-header-link {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1.5px solid var(--text-main);
+    border-radius: 6px;
+    padding: 5px 12px;
+    transition: all 0.2s ease;
+}
+
+.omr-header-link:hover {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--bg-main);
+}
+
+.omr-header-user {
+    text-align: right;
+    border-left: 1px solid var(--grid);
+    padding-left: 14px;
+}
+
+.omr-header-user-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    line-height: 1.2;
+}
+
+.omr-header-user-role {
+    font-size: 0.75rem;
+    opacity: 0.8;
+}
